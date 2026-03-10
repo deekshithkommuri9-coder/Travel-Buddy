@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Horizon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <div class="dashboard-layout" data-testid="profile-layout">
+        <aside class="sidebar glass-card" id="sidebar" data-testid="profile-sidebar">
+            <div class="sidebar-header" data-testid="profile-sidebar-header">
+                <h1 class="logo" data-testid="profile-logo">Horizon</h1>
+                <button class="mobile-close" id="closeSidebar" data-testid="profile-close-sidebar-btn">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav" data-testid="profile-sidebar-nav">
+                <a href="dashboard.html" class="nav-item" data-testid="profile-nav-dashboard">
+                    <i class="ph ph-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="dashboard.html" class="nav-item" data-testid="profile-nav-trips">
+                    <i class="ph ph-airplane-takeoff"></i>
+                    <span>My Trips</span>
+                </a>
+                <a href="dashboard.html" class="nav-item" data-testid="profile-nav-expenses">
+                    <i class="ph ph-wallet"></i>
+                    <span>Expenses</span>
+                </a>
+                <a href="dashboard.html" class="nav-item" data-testid="profile-nav-weather">
+                    <i class="ph ph-cloud-sun"></i>
+                    <span>Weather</span>
+                </a>
+                <a href="dashboard.html" class="nav-item" data-testid="profile-nav-places">
+                    <i class="ph ph-map-pin"></i>
+                    <span>Places</span>
+                </a>
+                <a href="profile.html" class="nav-item active" data-testid="profile-nav-profile">
+                    <i class="ph ph-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            
+            <button class="btn-logout" id="logoutBtn" data-testid="profile-logout-btn">
+                <i class="ph ph-sign-out"></i>
+                <span>Logout</span>
+            </button>
+        </aside>
+
+        <main class="main-content" data-testid="profile-main-content">
+            <header class="top-navbar glass-card" data-testid="profile-top-navbar">
+                <button class="mobile-toggle" id="openSidebar" data-testid="profile-open-sidebar-btn">
+                    <i class="ph ph-list"></i>
+                </button>
+                
+                <div class="navbar-right">
+                    <div class="live-clock" id="liveClock" data-testid="profile-live-clock">00:00:00</div>
+                    <div class="user-info" data-testid="profile-user-info">
+                        <span class="user-name" id="userName" data-testid="profile-user-name">User</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" data-testid="profile-theme-toggle-btn">
+                        <i class="ph ph-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="page-content">
+                <h2 class="page-title" data-testid="profile-page-title">My Profile</h2>
+                
+                <div class="profile-grid">
+                    <div class="glass-card profile-info-card" data-testid="profile-info-card">
+                        <div class="profile-photo-section" data-testid="profile-photo-section">
+                            <div class="profile-photo" id="profilePhoto" data-testid="profile-photo"></div>
+                            <label class="photo-upload-btn" data-testid="photo-upload-label">
+                                <i class="ph ph-camera"></i> Change Photo
+                                <input type="file" id="photoUpload" data-testid="photo-upload-input" accept="image/*" style="display: none;">
+                            </label>
+                        </div>
+                        
+                        <div class="profile-details" data-testid="profile-details">
+                            <h3 id="profileName" data-testid="profile-name">User Name</h3>
+                            <p id="profilePhone" data-testid="profile-phone">+1 234 567 8900</p>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card" data-testid="activity-summary-card">
+                        <h3 data-testid="activity-summary-title">Activity Summary</h3>
+                        <div class="activity-stats" data-testid="activity-stats">
+                            <div class="activity-item" data-testid="activity-total-trips">
+                                <i class="ph ph-airplane-takeoff"></i>
+                                <div>
+                                    <strong id="profileTotalTrips" data-testid="profile-total-trips-count">0</strong>
+                                    <span>Total Trips</span>
+                                </div>
+                            </div>
+                            <div class="activity-item" data-testid="activity-upcoming-trips">
+                                <i class="ph ph-calendar-check"></i>
+                                <div>
+                                    <strong id="profileUpcomingTrips" data-testid="profile-upcoming-trips-count">0</strong>
+                                    <span>Upcoming Trips</span>
+                                </div>
+                            </div>
+                            <div class="activity-item" data-testid="activity-total-spent">
+                                <i class="ph ph-currency-dollar"></i>
+                                <div>
+                                    <strong id="profileTotalSpent" data-testid="profile-total-spent-amount">$0</strong>
+                                    <span>Total Spent</span>
+                                </div>
+                            </div>
+                            <div class="activity-item" data-testid="activity-favorite-destination">
+                                <i class="ph ph-map-pin"></i>
+                                <div>
+                                    <strong id="profileFavorite" data-testid="profile-favorite-destination">None</strong>
+                                    <span>Favorite Destination</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card" data-testid="change-password-card">
+                        <h3 data-testid="change-password-title">Change Password</h3>
+                        <form id="passwordForm" data-testid="password-form">
+                            <div class="input-group">
+                                <label data-testid="current-password-label">Current Password</label>
+                                <input type="password" id="currentPassword" data-testid="current-password-input" required>
+                            </div>
+                            <div class="input-group">
+                                <label data-testid="new-password-label">New Password</label>
+                                <input type="password" id="newPassword" data-testid="new-password-input" required>
+                            </div>
+                            <div class="input-group">
+                                <label data-testid="confirm-password-label">Confirm New Password</label>
+                                <input type="password" id="confirmPassword" data-testid="confirm-password-input" required>
+                            </div>
+                            <button type="submit" class="btn-primary" data-testid="change-password-submit-btn">Update Password</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast" data-testid="profile-toast-notification"></div>
+
+    <script>
+        // 1. Load User Data
+        let currentUser = JSON.parse(sessionStorage.getItem('currentUser'));
+        const users = JSON.parse(localStorage.getItem('users')) || [];
+
+        if (!currentUser) {
+            window.location.href = 'auth.html';
+        }
+
+        // 2. Initial UI Render
+        function updateUI() {
+            document.getElementById('profileName').textContent = currentUser.name;
+            document.getElementById('profilePhone').textContent = currentUser.phone;
+            document.getElementById('userName').textContent = currentUser.name;
+            
+            // Handle Profile Photo
+            const photoDiv = document.getElementById('profilePhoto');
+            if (currentUser.profileImage) {
+                photoDiv.style.backgroundImage = `url('${currentUser.profileImage}')`;
+            } else {
+                photoDiv.style.backgroundImage = `url('https://images.unsplash.com/photo-1758525589446-e883c55b811b?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzNDR8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBoYXBweSUyMHRyYXZlbGVyJTIwcG9ydHJhaXR8ZW58MHx8fHwxNzcxOTAyMTI0fDA&ixlib=rb-4.1.0&q=85')`;
+            }
+        }
+        updateUI();
+
+        // 3. Statistics Logic
+        const trips = JSON.parse(localStorage.getItem('trips')) || [];
+        const expenses = JSON.parse(localStorage.getItem('expenses')) || [];
+        
+        document.getElementById('profileTotalTrips').textContent = trips.length;
+        document.getElementById('profileUpcomingTrips').textContent = trips.filter(trip => new Date(trip.startDate) > new Date()).length;
+        document.getElementById('profileTotalSpent').textContent = `$${expenses.reduce((sum, exp) => sum + parseFloat(exp.amount), 0).toFixed(2)}`;
+
+        const destinationCount = {};
+        trips.forEach(trip => destinationCount[trip.destination] = (destinationCount[trip.destination] || 0) + 1);
+        document.getElementById('profileFavorite').textContent = Object.keys(destinationCount).length > 0 
+            ? Object.keys(destinationCount).reduce((a, b) => destinationCount[a] > destinationCount[b] ? a : b)
+            : 'None';
+
+        // 4. PERSISTENT PHOTO UPLOAD LOGIC
+        document.getElementById('photoUpload').addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                // Check file size (localStorage is limited to 5MB total)
+                if (file.size > 1024 * 1024) { 
+                    showToast('Image too large. Please use an image under 1MB.', 'error');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    const imageData = event.target.result;
+
+                    // Update UI immediately
+                    document.getElementById('profilePhoto').style.backgroundImage = `url('${imageData}')`;
+
+                    // Save to SessionStorage (for current session)
+                    currentUser.profileImage = imageData;
+                    sessionStorage.setItem('currentUser', JSON.stringify(currentUser));
+
+                    // Save to LocalStorage (permanent database)
+                    const userIndex = users.findIndex(u => u.phone === currentUser.phone);
+                    if (userIndex !== -1) {
+                        users[userIndex].profileImage = imageData;
+                        localStorage.setItem('users', JSON.stringify(users));
+                    }
+
+                    showToast('Profile photo updated successfully!');
+                };
+                reader.readAsDataURL(file);
+            }
+        });
+
+        // 5. Password Logic
+        document.getElementById('passwordForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const currentPassword = document.getElementById('currentPassword').value;
+            const newPassword = document.getElementById('newPassword').value;
+            const confirmPassword = document.getElementById('confirmPassword').value;
+            
+            const user = users.find(u => u.phone === currentUser.phone);
+            
+            if (!user || user.password !== currentPassword) {
+                showToast('Current password is incorrect', 'error');
+                return;
+            }
+            if (newPassword.length < 6) {
+                showToast('New password must be at least 6 characters', 'error');
+                return;
+            }
+            if (newPassword !== confirmPassword) {
+                showToast('Passwords do not match', 'error');
+                return;
+            }
+            
+            user.password = newPassword;
+            localStorage.setItem('users', JSON.stringify(users));
+            showToast('Password updated successfully!');
+            document.getElementById('passwordForm').reset();
+        });
+
+        // 6. Utility Functions
+        function showToast(message, type = 'success') {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.className = `toast ${type} show`;
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        function updateClock() {
+            document.getElementById('liveClock').textContent = new Date().toLocaleTimeString();
+        }
+        setInterval(updateClock, 1000);
+        updateClock();
+
+        // 7. Theme Logic
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        if (localStorage.getItem('theme') === 'dark') {
+            document.body.classList.add('dark-mode');
+            themeIcon.className = 'ph ph-sun';
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('dark-mode');
+            const isDark = document.body.classList.contains('dark-mode');
+            themeIcon.className = isDark ? 'ph ph-sun' : 'ph ph-moon';
+            localStorage.setItem('theme', isDark ? 'dark' : 'light');
+        });
+
+        // 8. Logout & Sidebar
+        document.getElementById('logoutBtn').addEventListener('click', () => {
+            sessionStorage.removeItem('currentUser');
+            window.location.href = 'auth.html';
+        });
+
+        document.getElementById('openSidebar').addEventListener('click', () => document.getElementById('sidebar').classList.add('active'));
+        document.getElementById('closeSidebar').addEventListener('click', () => document.getElementById('sidebar').classList.remove('active'));
+    </script>
+</body>
+</html>

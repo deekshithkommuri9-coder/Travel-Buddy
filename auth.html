@@ -1,0 +1,92 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horizon - Travel Planner</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+</head>
+<body>
+    <!-- Hero Section -->
+    <div class="auth-hero" style="background-image: url('https://images.unsplash.com/photo-1759968623857-5dfc057c79c2?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NDk1ODB8MHwxfHNlYXJjaHwyfHx0cmF2ZWwlMjBkZXN0aW5hdGlvbiUyMHN1bnNldCUyMG1vdW50YWlucyUyMGJlYWNoJTIwY2l0eXxlbnwwfHx8fDE3NzE5MDIxMTR8MA&ixlib=rb-4.1.0&q=85');">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-testid="hero-title">Welcome to Horizon</h1>
+            <p class="hero-subtitle" data-testid="hero-subtitle">Your journey begins here. Plan, track, and explore the world.</p>
+        </div>
+    </div>
+
+    <!-- Auth Container -->
+    <div class="auth-container" data-testid="auth-container">
+        <div class="auth-box glass-card">
+            <!-- Login Form -->
+            <div id="loginForm" class="auth-form" data-testid="login-form">
+                <h2 class="form-title">Welcome Back</h2>
+                <p class="form-subtitle">Sign in to continue your adventure</p>
+                
+                <form id="loginFormElement" data-testid="login-form-element">
+                    <div class="input-group">
+                        <label for="loginPhone" data-testid="login-phone-label">Phone Number</label>
+                        <input type="tel" id="loginPhone" data-testid="login-phone-input" placeholder="10-digit phone number" maxlength="10" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="loginPassword" data-testid="login-password-label">Password</label>
+                        <input type="password" id="loginPassword" data-testid="login-password-input" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" data-testid="login-submit-btn">
+                        <i class="ph ph-sign-in"></i> Sign In
+                    </button>
+                </form>
+                
+                <p class="form-switch" data-testid="switch-to-register">
+                    Don't have an account? <a href="#" id="showRegister" data-testid="show-register-link">Create one</a>
+                </p>
+            </div>
+
+            <!-- Register Form -->
+            <div id="registerForm" class="auth-form" style="display: none;" data-testid="register-form">
+                <h2 class="form-title">Create Account</h2>
+                <p class="form-subtitle">Start your travel journey today</p>
+                
+                <form id="registerFormElement" data-testid="register-form-element">
+                    <div class="input-group">
+                        <label for="registerName" data-testid="register-name-label">Full Name</label>
+                        <input type="text" id="registerName" data-testid="register-name-input" placeholder="Enter your full name" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="registerPhone" data-testid="register-phone-label">Phone Number</label>
+                        <input type="tel" id="registerPhone" data-testid="register-phone-input" placeholder="10-digit phone number" maxlength="10" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="registerPassword" data-testid="register-password-label">Password</label>
+                        <input type="password" id="registerPassword" data-testid="register-password-input" placeholder="Minimum 6 characters" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary" data-testid="register-submit-btn">
+                        <i class="ph ph-user-plus"></i> Create Account
+                    </button>
+                </form>
+                
+                <p class="form-switch" data-testid="switch-to-login">
+                    Already have an account? <a href="#" id="showLogin" data-testid="show-login-link">Sign in</a>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" data-testid="toast-notification"></div>
+
+    <script src="auth.js"></script>
+</body>
+</html>

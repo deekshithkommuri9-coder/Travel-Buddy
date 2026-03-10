@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Horizon</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="dashboard-layout" data-testid="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar glass-card" id="sidebar" data-testid="sidebar">
+            <div class="sidebar-header" data-testid="sidebar-header">
+                <h1 class="logo" data-testid="logo">Horizon</h1>
+                <button class="mobile-close" id="closeSidebar" data-testid="close-sidebar-btn">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            
+            <nav class="sidebar-nav" data-testid="sidebar-nav">
+                <a href="#" class="nav-item active" data-page="overview" data-testid="nav-dashboard">
+                    <i class="ph ph-house"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="nav-item" data-page="trips" data-testid="nav-trips">
+                    <i class="ph ph-airplane-takeoff"></i>
+                    <span>My Trips</span>
+                </a>
+                <a href="#" class="nav-item" data-page="expenses" data-testid="nav-expenses">
+                    <i class="ph ph-wallet"></i>
+                    <span>Expenses</span>
+                </a>
+                <a href="#" class="nav-item" data-page="weather" data-testid="nav-weather">
+                    <i class="ph ph-cloud-sun"></i>
+                    <span>Weather</span>
+                </a>
+                <a href="#" class="nav-item" data-page="places" data-testid="nav-places">
+                    <i class="ph ph-map-pin"></i>
+                    <span>Places</span>
+                </a>
+                <a href="profile.html" class="nav-item" data-testid="nav-profile">
+                    <i class="ph ph-user"></i>
+                    <span>Profile</span>
+                </a>
+            </nav>
+            
+            <button class="btn-logout" id="logoutBtn" data-testid="logout-btn">
+                <i class="ph ph-sign-out"></i>
+                <span>Logout</span>
+            </button>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content" data-testid="main-content">
+            <!-- Top Navbar -->
+            <header class="top-navbar glass-card" data-testid="top-navbar">
+                <button class="mobile-toggle" id="openSidebar" data-testid="open-sidebar-btn">
+                    <i class="ph ph-list"></i>
+                </button>
+                
+                <div class="navbar-right">
+                    <div class="live-clock" id="liveClock" data-testid="live-clock">00:00:00</div>
+                    <div class="user-info" data-testid="user-info">
+                        <span class="user-name" id="userName" data-testid="user-name">User</span>
+                    </div>
+                    <button class="theme-toggle" id="themeToggle" data-testid="theme-toggle-btn">
+                        <i class="ph ph-moon" id="themeIcon"></i>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Page Content -->
+            <div class="page-content">
+                <!-- Overview Page -->
+                <section id="overviewPage" class="page-section active" data-testid="overview-page">
+                    <h2 class="page-title" data-testid="overview-title">Welcome Back, <span id="welcomeName"></span>!</h2>
+                    <p class="last-login" id="lastLogin" data-testid="last-login">Last login: Never</p>
+                    
+                    <!-- Stats Grid -->
+                    <div class="stats-grid" data-testid="stats-grid">
+                        <div class="stat-card glass-card" data-testid="stat-total-trips">
+                            <i class="ph ph-airplane-takeoff stat-icon"></i>
+                            <div>
+                                <h3 id="totalTrips" data-testid="total-trips-count">0</h3>
+                                <p>Total Trips</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card" data-testid="stat-upcoming-trips">
+                            <i class="ph ph-calendar-check stat-icon"></i>
+                            <div>
+                                <h3 id="upcomingTrips" data-testid="upcoming-trips-count">0</h3>
+                                <p>Upcoming</p>
+                            </div>
+                        </div>
+                        <div class="stat-card glass-card" data-testid="stat-total-spent">
+                            <i class="ph ph-currency-dollar stat-icon"></i>
+                            <div>
+                                <h3 id="totalSpent" data-testid="total-spent-amount">$0</h3>
+                                <p>Total Spent</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Trips Overview -->
+                    <div class="section-header">
+                        <h3 data-testid="recent-trips-header">Recent Trips</h3>
+                        <button class="btn-secondary" onclick="switchPage('trips')" data-testid="view-all-trips-btn">View All</button>
+                    </div>
+                    <div id="recentTripsContainer" class="trips-container" data-testid="recent-trips-container"></div>
+                </section>
+
+                <!-- Trips Page -->
+                <section id="tripsPage" class="page-section" data-testid="trips-page">
+                    <div class="section-header">
+                        <h2 class="page-title" data-testid="trips-page-title">My Trips</h2>
+                        <button class="btn-primary" id="addTripBtn" data-testid="add-trip-btn">
+                            <i class="ph ph-plus"></i> Add Trip
+                        </button>
+                    </div>
+                    
+                    <div id="tripsContainer" class="trips-container" data-testid="all-trips-container"></div>
+                </section>
+
+                <!-- Expenses Page -->
+                <section id="expensesPage" class="page-section" data-testid="expenses-page">
+                    <h2 class="page-title" data-testid="expenses-page-title">Budget & Expenses</h2>
+                    
+                    <div class="expense-grid">
+                        <div class="glass-card" data-testid="add-expense-card">
+                            <h3 data-testid="add-expense-title">Add Expense</h3>
+                            <form id="expenseForm" data-testid="expense-form">
+                                <div class="input-group">
+                                    <label data-testid="expense-amount-label">Amount</label>
+                                    <input type="number" id="expenseAmount" data-testid="expense-amount-input" placeholder="0.00" required>
+                                </div>
+                                <div class="input-group">
+                                    <label data-testid="expense-category-label">Category</label>
+                                    <select id="expenseCategory" data-testid="expense-category-select" required>
+                                        <option value="Food">Food</option>
+                                        <option value="Travel">Travel</option>
+                                        <option value="Hotel">Hotel</option>
+                                        <option value="Shopping">Shopping</option>
+                                        <option value="Other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="input-group">
+                                    <label data-testid="expense-date-label">Date</label>
+                                    <input type="date" id="expenseDate" data-testid="expense-date-input" required>
+                                </div>
+                                <button type="submit" class="btn-primary" data-testid="expense-submit-btn">Add Expense</button>
+                            </form>
+                        </div>
+                        
+                        <div class="glass-card" data-testid="budget-summary-card">
+                            <h3 data-testid="budget-summary-title">Budget Summary</h3>
+                            <div class="budget-info">
+                                <div class="budget-item" data-testid="budget-item">
+                                    <span>Total Budget</span>
+                                    <strong id="totalBudget" data-testid="total-budget-amount">$0</strong>
+                                </div>
+                                <div class="budget-item" data-testid="spent-item">
+                                    <span>Total Spent</span>
+                                    <strong id="budgetSpent" data-testid="budget-spent-amount" class="text-warning">$0</strong>
+                                </div>
+                                <div class="budget-item" data-testid="remaining-item">
+                                    <span>Remaining</span>
+                                    <strong id="budgetRemaining" data-testid="budget-remaining-amount" class="text-success">$0</strong>
+                                </div>
+                            </div>
+                            <div class="progress-bar" data-testid="budget-progress-bar">
+                                <div class="progress-fill" id="budgetProgress" data-testid="budget-progress-fill" style="width: 0%"></div>
+                            </div>
+                            <p id="budgetWarning" class="budget-warning" data-testid="budget-warning" style="display: none;">⚠️ Over budget!</p>
+                        </div>
+                    </div>
+                    
+                    <div class="expense-content">
+                        <div class="glass-card" data-testid="expense-list-card">
+                            <div class="section-header">
+                                <h3 data-testid="expense-list-title">Expense List</h3>
+                                <select id="categoryFilter" data-testid="category-filter-select">
+                                    <option value="all">All Categories</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Travel">Travel</option>
+                                    <option value="Hotel">Hotel</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div id="expenseList" class="expense-list" data-testid="expense-list"></div>
+                        </div>
+                        
+                        <div class="glass-card" data-testid="expense-chart-card">
+                            <h3 data-testid="expense-chart-title">Expenses by Category</h3>
+                            <canvas id="expenseChart" data-testid="expense-chart"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Weather Page -->
+                <section id="weatherPage" class="page-section" data-testid="weather-page">
+                    <h2 class="page-title" data-testid="weather-page-title">Weather Forecast</h2>
+                    
+                    <div class="weather-search glass-card" data-testid="weather-search-card">
+                        <input type="text" id="weatherCity" data-testid="weather-city-input" placeholder="Enter city name...">
+                        <button id="searchWeather" class="btn-primary" data-testid="search-weather-btn">
+                            <i class="ph ph-magnifying-glass"></i> Search
+                        </button>
+                        <button id="refreshWeather" class="btn-secondary" data-testid="refresh-weather-btn">
+                            <i class="ph ph-arrow-clockwise"></i>
+                        </button>
+                    </div>
+                    
+                    <div id="weatherContainer" class="weather-container" data-testid="weather-container">
+                        <div class="weather-loading" id="weatherLoading" data-testid="weather-loading">Loading weather data...</div>
+                    </div>
+                </section>
+
+                <!-- Places Page -->
+                <section id="placesPage" class="page-section" data-testid="places-page">
+                    <h2 class="page-title" data-testid="places-page-title">Discover Places</h2>
+                    
+                    <div class="places-search glass-card" data-testid="places-search-card">
+                        <input type="text" id="placeSearch" data-testid="place-search-input" placeholder="Search destination...">
+                        <select id="placeCategory" data-testid="place-category-select">
+                            <option value="all">All Categories</option>
+                            <option value="Adventure">Adventure</option>
+                            <option value="Historical">Historical</option>
+                            <option value="Nature">Nature</option>
+                            <option value="Food">Food</option>
+                        </select>
+                    </div>
+                    
+                    <div id="placesContainer" class="places-container" data-testid="places-container"></div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Add Trip Modal -->
+    <div id="tripModal" class="modal" data-testid="trip-modal">
+        <div class="modal-content glass-card" data-testid="trip-modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle" data-testid="modal-title">Add New Trip</h3>
+                <button class="modal-close" id="closeModal" data-testid="close-modal-btn">
+                    <i class="ph ph-x"></i>
+                </button>
+            </div>
+            <form id="tripForm" data-testid="trip-form">
+                <div class="input-group">
+                    <label data-testid="trip-destination-label">Destination</label>
+                    <input type="text" id="tripDestination" data-testid="trip-destination-input" required>
+                </div>
+                <div class="input-group">
+                    <label data-testid="trip-start-date-label">Start Date</label>
+                    <input type="date" id="tripStartDate" data-testid="trip-start-date-input" required>
+                </div>
+                <div class="input-group">
+                    <label data-testid="trip-end-date-label">End Date</label>
+                    <input type="date" id="tripEndDate" data-testid="trip-end-date-input" required>
+                </div>
+                <div class="input-group">
+                    <label data-testid="trip-budget-label">Budget ($)</label>
+                    <input type="number" id="tripBudget" data-testid="trip-budget-input" required>
+                </div>
+                <div class="input-group">
+                    <label data-testid="trip-type-label">Travel Type</label>
+                    <select id="tripType" data-testid="trip-type-select" required>
+                        <option value="Solo">Solo</option>
+                        <option value="Friends">Friends</option>
+                        <option value="Family">Family</option>
+                    </select>
+                </div>
+                <div class="input-group">
+                    <label data-testid="trip-notes-label">Notes</label>
+                    <textarea id="tripNotes" data-testid="trip-notes-textarea" rows="3"></textarea>
+                </div>
+                <button type="submit" class="btn-primary" data-testid="trip-form-submit-btn">Save Trip</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast" data-testid="toast-notification"></div>
+
+    <script src="script.js"></script>
+    <script src="trips.js"></script>
+    <script src="weather.js"></script>
+    <script src="places.js"></script>
+</body>
+</html>
